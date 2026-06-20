@@ -1,0 +1,61 @@
+@model ToDoListHome.Models.TodoItem
+@using ToDoListHome.Models
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Edit Task</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="CreatedAt" />
+                    <input type="hidden" asp-for="StatusUpdatedAt" />
+
+                    <div class="mb-3">
+                        <label asp-for="Task" class="form-label fw-semibold">Task <span class="text-danger">*</span></label>
+                        <input asp-for="Task" class="form-control" />
+                        <span asp-validation-for="Task" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Dependencies" class="form-label fw-semibold">Dependencies</label>
+                        <textarea asp-for="Dependencies" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Dependencies" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Status" class="form-label fw-semibold">Status</label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="Open">Open</option>
+                            <option value="InProgress">In Progress</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                        <div class="form-text">Changing the status will update the <em>Status Updated</em> timestamp.</div>
+                    </div>
+
+                    <div class="row mb-4 text-muted small">
+                        <div class="col-6">
+                            <strong>Created:</strong> @Model.CreatedAt.ToLocalTime().ToString("MM/dd/yyyy h:mm tt")
+                        </div>
+                        <div class="col-6">
+                            <strong>Status Updated:</strong> @Model.StatusUpdatedAt.ToLocalTime().ToString("MM/dd/yyyy h:mm tt")
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">Save Changes</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
